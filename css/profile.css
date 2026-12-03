@@ -1155,3 +1155,340 @@
     display: none;
   }
 }
+
+
+/* =========================================
+   Graphic Design Section
+   ========================================= */
+.design-section {
+    --ds-bg: #202020;
+    --ds-card-bg: #2a2a2a;
+    --ds-point: #EB681B;
+    --ds-text: #f8f8f8;
+    --ds-muted: #a0a0a0;
+    --ds-border: rgba(255, 255, 255, 0.12);
+
+    padding: 100px 0;
+    background-color: var(--ds-bg);
+    color: var(--ds-text);
+    overflow: hidden;
+}
+
+.design-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.design-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    gap: 16px;
+}
+
+.design-sub {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--ds-point);
+    margin-bottom: 8px;
+}
+
+.design-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.design-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.design-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--ds-border);
+    background-color: transparent;
+    color: var(--ds-text);
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.design-btn:hover {
+    background-color: var(--ds-point);
+    border-color: var(--ds-point);
+}
+
+.design-btn.swiper-button-disabled {
+    opacity: 0.3;
+    cursor: default;
+    pointer-events: none;
+}
+
+.design-section .design-swiper {
+    overflow: visible;
+    padding-top: 16px;
+    padding-bottom: 12px;
+}
+
+.design-swiper .swiper-slide {
+    width: 340px;
+}
+
+.design-card {
+    background-color: var(--ds-card-bg);
+    border: 1px solid var(--ds-border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.design-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--ds-point);
+}
+
+.design-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #161616;
+}
+
+.design-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.design-card:hover .design-thumb img {
+    transform: scale(1.05);
+}
+
+.design-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    background-color: rgba(235, 104, 27, 0.15);
+    color: var(--ds-point);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.design-info {
+    padding: 20px;
+}
+
+.design-name {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+    color: var(--ds-text);
+}
+
+.design-desc {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 13px;
+    margin: 0;
+    color: var(--ds-muted);
+}
+
+.design-scrollbar.swiper-scrollbar {
+    position: static;
+    margin-top: 32px;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.design-scrollbar .swiper-scrollbar-drag {
+    background-color: var(--ds-point);
+}
+
+/* =========================================
+   Graphic Design Modal
+   ========================================= */
+.design-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.design-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.design-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+.design-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 760px;
+    background-color: #242424;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 24px;
+    color: #f8f8f8;
+    box-sizing: border-box;
+}
+
+.modal-close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 36px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #EB681B;
+}
+
+.modal-img-wrap {
+    width: 100%;
+    max-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #161616;
+}
+
+.modal-img-wrap img {
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    display: block;
+}
+
+.modal-nav {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(32, 32, 32, 0.85);
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-nav:hover {
+    background-color: #EB681B;
+    border-color: #EB681B;
+}
+
+.modal-prev {
+    left: -60px;
+}
+
+.modal-next {
+    right: -60px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.modal-text h3 {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+}
+
+.modal-text p {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 13px;
+    color: #a0a0a0;
+    margin: 0;
+}
+
+.modal-download-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background-color: #EB681B;
+    color: #fff;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.modal-download-btn:hover {
+    opacity: 0.88;
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 900px) {
+    .modal-prev {
+        left: 12px;
+    }
+
+    .modal-next {
+        right: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .design-section {
+        padding: 72px 0;
+    }
+
+    .design-title {
+        font-size: 28px;
+    }
+
+    .design-swiper .swiper-slide {
+        width: 280px;
+    }
+}

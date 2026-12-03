@@ -6,9 +6,14 @@
         <title>Portfolio_Profile</title>
         <link rel="stylesheet" href="css/reset.css" />
         <link rel="stylesheet" href="css/profile.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+        />
 
         <script src="https://cdn.jsdelivr.net/npm/vivus@latest/dist/vivus.min.js"></script>
         <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
         <script src="js/profile.js"></script>
     </head>
     <body>
@@ -802,9 +807,9 @@
                         운동 종목별 주동근과 길항근의 활성도를 인체 부위 컬러
                         단계로 시각화한 React 기반 모바일 웹 애플리케이션입니다.
                         ACSM 1RM 산출 공식을 상태 관리와 연동하여 중량·반복수
-                        입력에 따라 운동 강도가 실시간으로 계산되도록 구현했으며,
-                        모바일 화면에서도 한눈에 데이터를 탐색할 수 있는 UI를
-                        설계했습니다.
+                        입력에 따라 운동 강도가 실시간으로 계산되도록
+                        구현했으며, 모바일 화면에서도 한눈에 데이터를 탐색할 수
+                        있는 UI를 설계했습니다.
                     </p>
 
                     <div class="project-skills">
@@ -859,8 +864,143 @@
         </section>
 
         <!-- ===================================
+                디자인 구역
+        ======================================-->
+
+        <section
+            id="design-work"
+            class="design-section"
+            data-nav-label="Design"
+            data-nav-color="#EB681B"
+        >
+            <div class="design-inner">
+                <div class="design-head">
+                    <div class="design-title-group">
+                        <span class="design-sub">GRAPHIC DESIGN</span>
+                        <h2 class="design-title">Design Work</h2>
+                    </div>
+                    <div class="design-controls">
+                        <button
+                            type="button"
+                            class="design-btn design-prev"
+                            aria-label="이전 작업물"
+                        >
+                            ←
+                        </button>
+                        <button
+                            type="button"
+                            class="design-btn design-next"
+                            aria-label="다음 작업물"
+                        >
+                            →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="swiper design-swiper">
+                    <div class="swiper-wrapper">
+                        <!-- 작업물 1 -->
+                        <div class="swiper-slide">
+                            <article
+                                class="design-card"
+                                data-file="./files/burgerking.pdf"
+                            >
+                                <div class="design-thumb">
+                                    <img
+                                        src="./img/11.30_새우.png"
+                                        alt="버거킹 보일링 씨푸드버거 프로모션 포스터"
+                                    />
+                                </div>
+                                <div class="design-info">
+                                    <span class="design-badge">POSTER</span>
+                                    <h3 class="design-name">
+                                        버거킹 보일링 씨푸드버거
+                                    </h3>
+                                    <p class="design-desc">
+                                        Photoshop · 배경 합성 및 타이포그래피
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- 작업물 2 -->
+                        <div class="swiper-slide">
+                            <article
+                                class="design-card"
+                                data-file="./files/ski_cardnews.pdf"
+                            >
+                                <div class="design-thumb">
+                                    <img
+                                        src="./img/표지.png"
+                                        alt="서울 근교 스키장 4곳 완벽 정리 카드뉴스"
+                                    />
+                                </div>
+                                <div class="design-info">
+                                    <span class="design-badge">CARD NEWS</span>
+                                    <h3 class="design-name">
+                                        서울 근교 스키장 4곳 정리
+                                    </h3>
+                                    <p class="design-desc">
+                                        Photoshop · 26/27 겨울 시즌 SNS 카드뉴스
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- 추후 작업물 추가 시 위 .swiper-slide 블록을 그대로 복사해서 아래에 붙여넣기 -->
+                    </div>
+
+                    <div class="swiper-scrollbar design-scrollbar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 디자인 작업물 확대 모달 -->
+        <div id="designModal" class="design-modal" aria-hidden="true">
+            <div class="design-modal-backdrop"></div>
+            <div class="design-modal-content">
+                <button type="button" class="modal-close" aria-label="닫기">
+                    &times;
+                </button>
+
+                <button
+                    type="button"
+                    class="modal-nav modal-prev"
+                    aria-label="이전 작업물"
+                >
+                    ‹
+                </button>
+                <div class="modal-img-wrap">
+                    <img id="modalImg" src="" alt="" />
+                </div>
+                <button
+                    type="button"
+                    class="modal-nav modal-next"
+                    aria-label="다음 작업물"
+                >
+                    ›
+                </button>
+
+                <div class="modal-footer">
+                    <div class="modal-text">
+                        <h3 id="modalTitle"></h3>
+                        <p id="modalDesc"></p>
+                    </div>
+                    <a
+                        id="modalDownload"
+                        href="#"
+                        download
+                        class="modal-download-btn"
+                    >
+                        PDF 다운로드 ↓
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================
                 Contact 섹션
-    ======================================-->
+        ======================================-->
 
         <section
             id="contact-section"

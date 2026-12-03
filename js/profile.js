@@ -1,12 +1,13 @@
 document.addEventListener('DOMContentLoaded', function() {
-  
+
+  // ==========================================================
+  // 1. About 섹션: 타이핑 효과
+  // ==========================================================
   const targetSection = document.querySelector('.about-section');
 
   const observer = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
-      
       if (entry.isIntersecting) {
-        
         new Typed('#typing-concept', {
           strings: ['사용자가 움직이는 방식을 먼저 고민하고,<br>그 시선 끝에 직관적인 경험을 정확히 전달하겠습니다.'],
           typeSpeed: 50,
@@ -19,16 +20,16 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   }, {
-    threshold: 0.5 
+    threshold: 0.5
   });
 
   if (targetSection) {
     observer.observe(targetSection);
   }
+
   // ==========================================================
   // 2. Project 섹션: 설명 박스 페이드인 효과
   // ==========================================================
-  
   const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -73,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function() {
   //   data-nav-label="라벨명" data-nav-color="#컬러"
   // ==========================================================
   const nav = document.querySelector('.side-nav');
-  const sections = document.querySelectorAll('.project-intro-section, .skill-section');
+  const sections = document.querySelectorAll('.project-intro-section, .skill-section .design-section');
 
   if (nav && sections.length) {
     sections.forEach((section) => {
@@ -107,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
           window.scrollTo(0, startPosition + distance * ease);
 
-          if(timeElapsed < duration ) {
+          if (timeElapsed < duration) {
             requestAnimationFrame(animation);
           }
         }
@@ -149,24 +150,126 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // ==========================================================
+  // 5. 제이에스티나 목업 탭 전환
+  // ==========================================================
   const jTabs = document.querySelectorAll('.j-tab-btn');
   const jImgs = document.querySelectorAll('.mockup-img');
 
-  if(jTabs.length > 0) {
+  if (jTabs.length > 0) {
     jTabs.forEach(tab => {
-        tab.addEventListener('click', function(){
-            jTabs.forEach(t => t.classList.remove('is-active'));
-            this.classList.add('is-active');
+      tab.addEventListener('click', function() {
+        jTabs.forEach(t => t.classList.remove('is-active'));
+        this.classList.add('is-active');
 
-            const targetView = this.getAttribute('data-view');
+        const targetView = this.getAttribute('data-view');
 
-            jImgs.forEach(img => {
-                img.classList.remove('is-active');
-                if(img.id === `j-view-${targetView}`){
-                    img.classList.add('is-active');
-                }
-            });
+        jImgs.forEach(img => {
+          img.classList.remove('is-active');
+          if (img.id === `j-view-${targetView}`) {
+            img.classList.add('is-active');
+          }
         });
+      });
     });
   }
+
+  // ==========================================================
+  // 6. Graphic Design 섹션: 슬라이드 & 확대 모달
+  // ==========================================================
+  const designSwiperEl = document.querySelector('.design-swiper');
+  if (designSwiperEl) {
+    new Swiper(designSwiperEl, {
+      slidesPerView: 'auto',
+      spaceBetween: 24,
+      grabCursor: true,
+      navigation: {
+        prevEl: '.design-prev',
+        nextEl: '.design-next',
+      },
+      scrollbar: {
+        el: '.design-scrollbar',
+        draggable: true,
+      },
+      breakpoints: {
+        0: { spaceBetween: 16 },
+        768: { spaceBetween: 24 },
+      },
+    });
+  }
+
+  const designCards = Array.from(document.querySelectorAll('.design-card'));
+  const designModal = document.getElementById('designModal');
+
+  if (designModal && designCards.length > 0) {
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalDownload = document.getElementById('modalDownload');
+    const closeBtn = designModal.querySelector('.modal-close');
+    const backdrop = designModal.querySelector('.design-modal-backdrop');
+    const prevBtn = designModal.querySelector('.modal-prev');
+    const nextBtn = designModal.querySelector('.modal-next');
+
+    let currentIndex = 0;
+
+    function updateModal(index) {
+      const card = designCards[index];
+      const img = card.querySelector('.design-thumb img');
+      const title = card.querySelector('.design-name')?.textContent || '';
+      const desc = card.querySelector('.design-desc')?.textContent || '';
+      const fileUrl = card.dataset.file;
+
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+
+      if (fileUrl) {
+        modalDownload.href = fileUrl;
+        modalDownload.style.display = 'inline-flex';
+      } else {
+        modalDownload.style.display = 'none';
+      }
+    }
+
+    function openModal(index) {
+      currentIndex = index;
+      updateModal(currentIndex);
+      designModal.classList.add('is-open');
+      designModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      designModal.classList.remove('is-open');
+      designModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    designCards.forEach((card, index) => {
+      card.addEventListener('click', () => openModal(index));
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + designCards.length) % designCards.length;
+      updateModal(currentIndex);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % designCards.length;
+      updateModal(currentIndex);
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (!designModal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') prevBtn.click();
+      if (e.key === 'ArrowRight') nextBtn.click();
+    });
+  }
+
 });
