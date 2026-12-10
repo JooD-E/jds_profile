@@ -909,7 +909,7 @@
                             >
                                 <div class="design-thumb">
                                     <img
-                                        src="./img/11.30_새우.png"
+                                        src="./img/shrimp_banner.png"
                                         alt="버거킹 보일링 씨푸드버거 프로모션 포스터"
                                     />
                                 </div>
@@ -925,15 +925,16 @@
                             </article>
                         </div>
 
-                        <!-- 작업물 2 -->
+                        <!-- 작업물 2 (data-images에 6장 경로 추가) -->
                         <div class="swiper-slide">
                             <article
                                 class="design-card"
                                 data-file="./files/ski_cardnews.pdf"
+                                data-images="./img/ski_cardnews/01_ski_cover.png, ./img/ski_cardnews/02_ski_distance.png, ./img/ski_cardnews/03_ski_gonjiam.png, ./img/ski_cardnews/04_ski_jisan.png, ./img/ski_cardnews/05_ski_elysian.png, ./img/ski_cardnews/06_ski_vivaldi.png"
                             >
                                 <div class="design-thumb">
                                     <img
-                                        src="./img/표지.png"
+                                        src="./img/ski_cardnews/01_ski_cover.png"
                                         alt="서울 근교 스키장 4곳 완벽 정리 카드뉴스"
                                     />
                                 </div>
@@ -970,17 +971,20 @@
                     class="modal-nav modal-prev"
                     aria-label="이전 작업물"
                 >
-                    ‹
+                    &lsaquo;
                 </button>
                 <div class="modal-img-wrap">
                     <img id="modalImg" src="" alt="" />
                 </div>
+
+                <div id="modalThumbs" class="modal-thumbs"></div>
+
                 <button
                     type="button"
                     class="modal-nav modal-next"
                     aria-label="다음 작업물"
                 >
-                    ›
+                    &rsaquo;
                 </button>
 
                 <div class="modal-footer">

@@ -206,6 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
     const modalDownload = document.getElementById('modalDownload');
+    const modalThumbs = document.getElementById('modalThumbs');
     const closeBtn = designModal.querySelector('.modal-close');
     const backdrop = designModal.querySelector('.design-modal-backdrop');
     const prevBtn = designModal.querySelector('.modal-prev');
@@ -216,12 +217,17 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateModal(index) {
       const card = designCards[index];
       const img = card.querySelector('.design-thumb img');
-      const title = card.querySelector('.design-name')?.textContent || '';
-      const desc = card.querySelector('.design-desc')?.textContent || '';
+      const title = card.querySelector('.design-name')?.textContent.trim() || '';
+      const desc = card.querySelector('.design-desc')?.textContent.trim() || '';
       const fileUrl = card.dataset.file;
 
-      modalImg.src = img.src;
-      modalImg.alt = img.alt;
+      // data-images가 있으면 배열로 분리, 없으면 대표 이미지 1장만 사용
+      const imageList = card.dataset.images
+        ? card.dataset.images.split(',').map((src) => src.trim()).filter(Boolean)
+        : [img.getAttribute('src')];
+
+      modalImg.src = imageList[0];
+      modalImg.alt = img.alt || title;
       modalTitle.textContent = title;
       modalDesc.textContent = desc;
 
@@ -230,6 +236,35 @@ document.addEventListener('DOMContentLoaded', function() {
         modalDownload.style.display = 'inline-flex';
       } else {
         modalDownload.style.display = 'none';
+      }
+
+      // 하단 미니 썸네일 렌더링 (2장 이상일 때만 표시)
+      if (modalThumbs) {
+        modalThumbs.innerHTML = '';
+
+        if (imageList.length > 1) {
+          modalThumbs.classList.remove('is-hidden');
+
+          imageList.forEach((src, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'modal-thumb-btn' + (i === 0 ? ' is-active' : '');
+            btn.setAttribute('aria-label', `${title} ${i + 1}번째 이미지`);
+            btn.innerHTML = `<img src="${src}" alt="${title} 썸네일 ${i + 1}" />`;
+
+            btn.addEventListener('click', () => {
+              modalImg.src = src;
+              modalThumbs
+                .querySelectorAll('.modal-thumb-btn')
+                .forEach((b) => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+            });
+
+            modalThumbs.appendChild(btn);
+          });
+        } else {
+          modalThumbs.classList.add('is-hidden');
+        }
       }
     }
 
