@@ -1472,7 +1472,7 @@
     gap: 10px;
     margin-top: 14px;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: 4px 0;
 }
 
 .modal-thumbs.is-hidden {
@@ -1508,7 +1508,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
-}
+}modal
 
 /* =========================================
    Responsive
