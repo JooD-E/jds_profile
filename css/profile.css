@@ -1310,7 +1310,7 @@
     color: var(--ds-muted);
 }
 
-.design-scrollbar.swiper-scrollbar {
+.swiper-horizontal > .design-scrollbar.swiper-scrollbar {
     position: static;
     margin-top: 32px;
     height: 3px;
